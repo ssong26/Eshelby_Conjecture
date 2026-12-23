@@ -30,7 +30,7 @@ Read [WholeV4.paper](Rigidity.lean) for the statement in terms of weak derivativ
 
 ## Verification and environment
 
-All 22 local modules passed Lean compilation with warnings treated as errors. The 43 declarations inspected with `#print axioms`, including `WholeV4.paper`, reported only `propext`, `Classical.choice` and `Quot.sound`. This check used previously built dependencies.
+All 22 local modules passed Lean compilation with warnings treated as errors. The 43 declarations inspected with `#print axioms`, including `WholeV4.paper`, reported only `propext`, `Classical.choice` and `Quot.sound`. A GitHub Actions workflow repeats the compilation on a clean Linux machine, building LeanSolid from source at the pinned commit and using the official prebuilt Mathlib cache.
 
 - Lean 4.36.0 and Mathlib v4.36.0
 - [LeanSolid at commit 004f152d90463b6fc9932b7edadf3b8eefdae588](https://github.com/AI4Solid/LeanSolid/tree/004f152d90463b6fc9932b7edadf3b8eefdae588)
