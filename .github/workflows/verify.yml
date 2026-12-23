@@ -1,0 +1,71 @@
+name: Verify Lean proof
+ 
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+ 
+permissions:
+  contents: read
+ 
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    defaults:
+      run:
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+ 
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          rm elan-init.sh
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+ 
+      - name: Build LeanSolid at the pinned commit
+        run: |
+          git clone https://github.com/AI4Solid/LeanSolid.git "$RUNNER_TEMP/LeanSolid"
+          cd "$RUNNER_TEMP/LeanSolid"
+          git checkout --detach 004f152d90463b6fc9932b7edadf3b8eefdae588
+          lake exe cache get
+          lake build LeanSolid
+ 
+      - name: Compile the 22 modules with warnings as errors
+        run: |
+          set -euo pipefail
+          out="$RUNNER_TEMP/out"
+          mkdir "$out"
+          cd "$RUNNER_TEMP/LeanSolid"
+          LEAN_PATH="$out:$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH
+          lean_bin="$(elan which lean)"
+          "$lean_bin" --version
+          for m in Base Exist Sep Pull Volume John Contact Integrated Convolve Lines \
+            Kernels PoleFix KernelBridge InteriorAffine EndToEnd RotatedEllipsoid \
+            WeakConstantStrain MainTheorem Harmonic Uniqueness Rigidity Derivatives
+          do
+            echo "== $m"
+            "$lean_bin" -DwarningAsError=true -o "$out/$m.olean" "$GITHUB_WORKSPACE/$m.lean" \
+              | tee -a "$RUNNER_TEMP/verify.log"
+          done
+ 
+      - name: Check the axioms
+        run: |
+          set -euo pipefail
+          cat > "$RUNNER_TEMP/Check.lean" <<'LEAN'
+          import Rigidity
+          #print axioms WholeV4.paper
+          LEAN
+          cd "$RUNNER_TEMP/LeanSolid"
+          LEAN_PATH="$RUNNER_TEMP/out:$(lake env printenv LEAN_PATH)"
+          export LEAN_PATH
+          result="$("$(elan which lean)" "$RUNNER_TEMP/Check.lean")"
+          echo "$result"
+          test "$(echo "$result" | tr -d '\n' | sed 's/  */ /g')" = \
+            "'WholeV4.paper' depends on axioms: [propext, Classical.choice, Quot.sound]"
+          if grep -q sorryAx "$RUNNER_TEMP/verify.log"; then exit 1; fi
+          echo "PASS: $result" >> "$GITHUB_STEP_SUMMARY"
+ 
