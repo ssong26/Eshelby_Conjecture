@@ -1,0 +1,67 @@
+# Eshelby Conjecture
+
+**Lean source preparation date** — 20261221 (21 December 2026)
+
+This repository contains a Lean formalization of Theorem 1 of *The strong Eshelby conjecture for a range of eigenstresses with two equal principal values*. The reference manuscript PDF will be placed in the root of this repository.
+
+## Result
+
+Let Ω be a nonempty, bounded, connected open subset of three-dimensional space. Consider an isotropic elastic medium with shear modulus μ > 0, Poisson ratio −1 < ν < 1/2, and uniform eigenstress diag(k₁, k₁, k₃) with k₁ ≠ k₃. Set
+
+$$
+c = \frac{k_1(1-2\nu)}{k_3-k_1}.
+$$
+
+If the whole-space weak solution has square-integrable gradient and constant strain almost everywhere in Ω, and **c ≥ 1/2 or c ≤ −1**, then an open ellipsoid E contains Ω and E ∖ Ω has volume zero. If Ω is the interior of its closure, then Ω = E. This includes Lipschitz domains.
+
+## Where to start
+
+Read [WholeV4.paper](Rigidity.lean) for the statement in terms of weak derivatives and the equilibrium equation. The proof establishes uniqueness of the gradient and works directly with the difference between the fields of the enclosing ellipsoid and the inclusion. Some analytical steps therefore differ from the manuscript.
+
+| Files | Role |
+| --- | --- |
+| [Rigidity](Rigidity.lean), [Uniqueness](Uniqueness.lean), [Harmonic](Harmonic.lean) | Weak formulation, gradient uniqueness, material parameters and final rigidity theorem |
+| [MainTheorem](MainTheorem.lean), [WeakConstantStrain](WeakConstantStrain.lean), [RotatedEllipsoid](RotatedEllipsoid.lean) | Fourier solution, affine displacement and ellipsoids of arbitrary orientation |
+| [EndToEnd](EndToEnd.lean), [InteriorAffine](InteriorAffine.lean), [KernelBridge](KernelBridge.lean) | Kelvin representation and the affine difference field |
+| [Derivatives](Derivatives.lean), [PoleFix](PoleFix.lean), [Kernels](Kernels.lean), [Lines](Lines.lean), [Convolve](Convolve.lean) | Singular kernels, absolute convergence, differentiation and continuity |
+| [Integrated](Integrated.lean), [Contact](Contact.lean), [John](John.lean), [Volume](Volume.lean), [Pull](Pull.lean), [Sep](Sep.lean), [Exist](Exist.lean), [Base](Base.lean) | Minimum-volume enclosing ellipsoid, contact decomposition and rigidity |
+
+## Verification and environment
+
+All 22 local modules passed Lean compilation with warnings treated as errors. The 43 declarations inspected with `#print axioms`, including `WholeV4.paper`, reported only `propext`, `Classical.choice` and `Quot.sound`. This check used previously built dependencies.
+
+- Lean 4.36.0 and Mathlib v4.36.0
+- [LeanSolid at commit 004f152d90463b6fc9932b7edadf3b8eefdae588](https://github.com/AI4Solid/LeanSolid/tree/004f152d90463b6fc9932b7edadf3b8eefdae588)
+
+### Reproduce the check
+
+With Git and elan installed, run the following Bash commands from the repository root on Linux or macOS. Use a fresh checkout with no local compiled modules. The commands build LeanSolid in a separate temporary directory and put all local compiled modules there as well.
+
+```bash
+set -eu
+src="$PWD"
+work="$(mktemp -d)"
+git clone https://github.com/AI4Solid/LeanSolid.git "$work/LeanSolid"
+cd "$work/LeanSolid"
+git checkout --detach 004f152d90463b6fc9932b7edadf3b8eefdae588
+lake exe cache get
+lake build LeanSolid
+export LEAN_PATH="$work/out:$(lake env printenv LEAN_PATH)"
+export LEAN_BIN="$(elan which lean)"
+mkdir "$work/out"
+cd "$src"
+for m in Base Exist Sep Pull Volume John Contact Integrated Convolve Lines \
+  Kernels PoleFix KernelBridge InteriorAffine EndToEnd RotatedEllipsoid \
+  WeakConstantStrain MainTheorem Harmonic Uniqueness Rigidity Derivatives
+do
+  "$LEAN_BIN" -DwarningAsError=true -o "$work/out/$m.olean" "$m.lean"
+done
+```
+
+## AI disclosure
+
+GPT-6.3 Astra Light and Antigravity Neon Medium jointly produced the Lean formalization. Siyuan Song supervised the work and did not perform an additional independent review of the Lean code. The verification results above refer to machine checking of the formal statements.
+
+## Use and contact
+
+Personal, noncommercial study and local verification are permitted under the [license](LICENSE). For commercial use, publication or redistribution, please contact [songsiyuanxjtu@gmail.com](mailto:songsiyuanxjtu@gmail.com) for prior written permission.
