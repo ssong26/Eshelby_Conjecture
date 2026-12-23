@@ -1,6 +1,7 @@
 # A partial result on the strong Eshelby conjecture
 
 [![Verify Lean proof](https://github.com/ssong26/Eshelby_Conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/ssong26/Eshelby_Conjecture/actions/workflows/verify.yml)
+[![DOI](https://img.shields.io/badge/DOI-10.5281%2Fzenodo.25554554-blue)](https://doi.org/10.5281/zenodo.25554554)
 
 **Lean source preparation date** — 20261221 (21 December 2026)
 
@@ -70,6 +71,8 @@ GPT-6.3 Astra Light and Gemini Neon (medium) jointly produced the Lean formaliza
 
 ## Use and contact
 
-The Lean source files and this README are licensed under the Apache License 2.0; see [LICENSE](LICENSE). The manuscript (PDF and LaTeX source) is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). If you use this work, please cite the manuscript and this repository.
+The Lean source files and this README are licensed under the Apache License 2.0; see [LICENSE](LICENSE). The manuscript (PDF and LaTeX source) is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). If you use this work, please cite the archived version, which contains the manuscript and the Lean source:
+
+> Song, S. (2026). *A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values* (Version 1.0.2). Zenodo. https://doi.org/10.5281/zenodo.25554554
 
 Contact: [songsiyuanxjtu@gmail.com](mailto:songsiyuanxjtu@gmail.com)
