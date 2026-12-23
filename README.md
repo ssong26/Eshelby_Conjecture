@@ -62,7 +62,7 @@ done
 
 ## AI disclosure
 
-GPT-6.3 Astra Light and Antigravity Neon Medium jointly produced the Lean formalization. Siyuan Song supervised the work and did not perform an additional independent review of the Lean code. The verification results above refer to machine checking of the formal statements.
+GPT-6.3 Astra Light and Antigravity Neon Medium jointly produced the Lean formalization under the supervision of Siyuan Song. Siyuan Song checked that the formal statement `WholeV4.paper` and its definitions correspond to Theorem 1 of the manuscript, but did not review the proof scripts by hand. The verification results above refer to machine checking of the formal statements.
 
 ## Use and contact
 
