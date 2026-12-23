@@ -1,10 +1,10 @@
-# Eshelby Conjecture
+# A partial result on the strong Eshelby conjecture
 
 [![Verify Lean proof](https://github.com/ssong26/Eshelby_Conjecture/actions/workflows/verify.yml/badge.svg)](https://github.com/ssong26/Eshelby_Conjecture/actions/workflows/verify.yml)
 
 **Lean source preparation date** — 20261221 (21 December 2026)
 
-This repository contains a Lean formalization of Theorem 1 of *The strong Eshelby conjecture for a range of eigenstresses with two equal principal values*. The reference manuscript PDF will be placed in the root of this repository.
+This repository contains a Lean formalization of Theorem 1 of *A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values*. The reference manuscript PDF will be placed in the root of this repository.
 
 ## Result
 
