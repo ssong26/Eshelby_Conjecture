@@ -62,8 +62,10 @@ done
 
 ## AI disclosure
 
-GPT-6.3 Astra Light and Antigravity Neon Medium jointly produced the Lean formalization under the supervision of Siyuan Song. Siyuan Song checked that the formal statement `WholeV4.paper` and its definitions correspond to Theorem 1 of the manuscript, but did not review the proof scripts by hand. The verification results above refer to machine checking of the formal statements.
+GPT-6.3 Astra Light and Gemini Neon (medium) jointly produced the Lean formalization under the supervision of Siyuan Song. Siyuan Song checked that the formal statement `WholeV4.paper` and its definitions correspond to Theorem 1 of the manuscript, but did not review the proof scripts by hand. The verification results above refer to machine checking of the formal statements.
 
 ## Use and contact
 
-Personal, noncommercial study and local verification are permitted under the [license](LICENSE). For commercial use, publication or redistribution, please contact [songsiyuanxjtu@gmail.com](mailto:songsiyuanxjtu@gmail.com) for prior written permission.
+The Lean source files and this README are licensed under the Apache License 2.0; see [LICENSE](LICENSE). The manuscript (PDF and LaTeX source) is licensed under the [Creative Commons Attribution 4.0 International License](https://creativecommons.org/licenses/by/4.0/) (CC BY 4.0). If you use this work, please cite the manuscript and this repository.
+
+Contact: [songsiyuanxjtu@gmail.com](mailto:songsiyuanxjtu@gmail.com)
