@@ -1,0 +1,283 @@
+\documentclass[11pt]{article}
+\usepackage[a4paper,margin=2.7cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage[hidelinks]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\R}{\mathbb R}\newcommand{\Om}{\Omega}\newcommand{\bOm}{\overline{\Omega}}\newcommand{\pd}{\partial}
+\title{A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values}
+\author{Siyuan Song\\ Providence, RI 02906, USA\\ \texttt{songsiyuanxjtu@gmail.com}}
+\date{}
+\begin{document}\maketitle
+\begin{abstract}
+The strong Eshelby conjecture is a classical problem in linear elasticity. It states that if a single nonzero uniform eigenstress in an inclusion induces a uniform strain inside the inclusion, then, under appropriate regularity assumptions, the inclusion is an ellipsoid. Previous studies have established the conjecture when the three principal values of the eigenstress are either all equal or all distinct. The remaining case, in which exactly two principal values are equal, has been settled only under additional assumptions. Building upon the work of Qian, we remove the assumption of a matching ellipsoid for a range of eigenstresses. Consider a nonempty bounded connected open inclusion $\Om\subset\R^3$ in an infinite homogeneous isotropic elastic solid with Poisson's ratio $\nu\in(-1,1/2)$ and positive shear modulus. For a uniform eigenstress with principal values $k_1=k_2\ne k_3$ and $k_1\ne0$, we show that if the induced strain is constant almost everywhere in $\Om$ and $2\nu\le k_3/k_1\le 3-4\nu$, then $\Om$ is an ellipsoid up to a set of measure zero, and exactly an ellipsoid if $\Om$ is a Lipschitz domain. The conjecture remains open for the other eigenstresses with exactly two equal principal values, including the uniaxial case $k_1=0$. The proof uses the contact points of a minimum-volume enclosing ellipsoid.
+\end{abstract}
+
+\section{Introduction}
+In 1957, Eshelby \cite{Eshelby} introduced the inclusion problem for an infinite, homogeneous, isotropic linear elastic solid. The problem can be understood through the following thought experiment. An ellipsoidal region is removed from the solid and undergoes a uniform eigenstrain. External forces are applied to restore it to its original shape, and it is placed back into the cavity and perfectly bonded to the surrounding matrix. When the external forces are removed, the mismatch between the inclusion and the matrix deforms the whole solid. Eshelby showed that the resulting strain inside the ellipsoid is uniform, although the strain in the matrix is not.
+
+A classical approach represents the displacement field, for an inclusion of any shape, through the Newtonian and biharmonic potentials of the inclusion. Inside an ellipsoid, the Newtonian potential is a quadratic polynomial and the biharmonic potential is a polynomial of degree at most four. Consequently, the displacement is affine and the strain is uniform inside the ellipsoid.
+
+This result raises a natural inverse question: if an inclusion of arbitrary shape, subjected to one nonzero uniform eigenstrain, develops a uniform internal strain, must it be an ellipsoid? The strong Eshelby conjecture asserts that the answer is yes.
+
+For an isotropic solid, the problem splits into three cases according to the multiplicity of the principal values of the eigenstress. When all three are equal, the contribution of the biharmonic potential to the displacement can be expressed through the Newtonian potential. Uniform internal strain then implies that all second derivatives of the Newtonian potential are constant inside the inclusion. The Newtonian potential is therefore quadratic there, and the inclusion is an ellipsoid by the Dive--Nikliborc theorem (see \cite{KM,YHW}).
+
+When all three principal values are distinct, the conjecture was proved by Ammari et al.\ \cite{ACKLM} for simply connected Lipschitz domains. The role of distinct values can be seen as follows. The biharmonic potential does not contribute to the antisymmetric part of the displacement gradient. Since the internal displacement gradient is uniform, all off-diagonal components of the Hessian of the Newtonian potential are constant. Together with the Poisson equation for the Newtonian potential, this implies that the diagonal components are constant as well, and the Dive--Nikliborc theorem applies again.
+
+The remaining case, in which exactly two principal values are equal, is more difficult, because the antisymmetric part of the displacement gradient no longer determines all off-diagonal components of this Hessian. It is not covered by \cite{ACKLM}, has been treated under additional constraints in \cite{YHW}, and is listed as an open problem in \cite{PC2021}. Several partial results are known. Yuan et al.\ \cite{YHW} proved a result for Lipschitz domains and a specially chosen elasticity tensor, assuming that the interior strain equals that of an ellipsoid containing the inclusion. Zhang and Cui \cite{PC2398} obtained local stability results for shapes close to ellipsoids. Qian \cite{PC2429} proved a conditional rigidity result for Lipschitz domains and a range of eigenstresses: if the uniform internal displacement gradient of the inclusion equals that of some ellipsoid under the same eigenstress and elastic constants, then the inclusion is a homothetic copy of that ellipsoid. Qian's proof uses the smallest enclosing homothetic copy of the given ellipsoid and the definite sign of a particular combination of potential-gradient kernels.
+
+The present work builds upon Qian's approach. The kernel with a definite sign, and the range of eigenstresses in which it has this sign, are the same as in \cite{PC2429}. What we remove is the assumption that an ellipsoid with a matching internal displacement gradient exists. Instead of the translated and uniformly scaled copies of one prescribed ellipsoid, we consider all ellipsoids enclosing the inclusion and take one of minimum volume. Its contact points satisfy an additional second-moment condition, which accounts for the unknown difference between the internal displacement gradients of the inclusion and of the enclosing ellipsoid.
+
+\section{Problem formulation and main result}\label{sec:main}
+Consider an infinite, homogeneous, isotropic linear elastic solid containing an inclusion $\Om$ with uniform eigenstrain $\varepsilon^*$. The associated eigenstress is $\sigma^*=\mathbb C:\varepsilon^*$, where $\mathbb C$ is the fourth-order elasticity tensor. We use Cartesian coordinates, denote position vectors by $x,y\in\R^3$, and write $\pd_i=\pd/\pd x_i$ and $\pd_{ij}=\pd_i\pd_j$.
+
+Let $\nu\in(-1,\frac12)$ be Poisson's ratio and $\mu>0$ the shear modulus. The first Lam\'e parameter is $\lambda=2\mu\nu/(1-2\nu)$. We choose the coordinate axes such that $\sigma^*=\operatorname{diag}(k_1,k_1,k_3)$ with $k_1\ne k_3$. No alignment with the geometry of the inclusion is assumed.
+
+The characteristic function of the inclusion is
+\[
+\chi_\Om(x)=\begin{cases}1,&x\in\Om,\\0,&x\notin\Om.\end{cases}
+\]
+Let $u$ denote the displacement and $\nabla^su=\frac12(\nabla u+(\nabla u)^{\mathrm T})$ the infinitesimal strain. The actual stress is $\mathbb C:\nabla^su-\sigma^*\chi_\Om$. In the absence of body forces, equilibrium requires
+\begin{equation}\label{eq}
+\operatorname{div}(\mathbb C:\nabla^su-\sigma^*\chi_\Om)=0
+\end{equation}
+in the sense of distributions on $\R^3$. We require $u\in L^6(\R^3;\R^3)$ and $\nabla u\in L^2(\R^3;\R^{3\times3})$, where $\nabla u$ is the weak gradient and $L^p$ denotes the space of measurable functions whose norm has an integrable $p$th power. These conditions select the solution of finite elastic energy and exclude an arbitrary rigid motion. Since the eigenstrain and the elasticity tensor are uniform inside the inclusion, uniform internal stress and uniform internal strain are equivalent.
+
+Define the dimensionless parameter
+\[
+c=\frac{k_1(1-2\nu)}{k_3-k_1}.
+\]
+
+\begin{theorem}\label{main}
+Let $\Om\subseteq\R^3$ be a nonempty bounded connected open set. Suppose that the induced strain $\nabla^su$ equals a constant matrix almost everywhere in $\Om$. If $c\ge\frac12$ or $c\le-1$, then there is an open ellipsoid $E$ with $\Om\subseteq E$ and $|E\setminus\Om|=0$. If, in addition, $\Om=\operatorname{int}\bOm$, then $\Om=E$. In particular, $\Om=E$ if $\Om$ is a Lipschitz domain.
+\end{theorem}
+
+Here $|E\setminus\Om|$ denotes the volume of the part of $E$ not occupied by $\Om$. An ellipsoid with one interior point removed shows why, for general open sets, equality holds only up to a set of measure zero: removing a point changes neither the potentials nor the strain in the remaining set. The condition $\Om=\operatorname{int}\bOm$, that is, $\Om$ is the interior of its closure, excludes such missing points, curves and surfaces. The inclusion is not assumed to be symmetric, convex or simply connected.
+
+For $k_1\ne0$, the condition $c\ge\frac12$ is equivalent to $1<k_3/k_1\le3-4\nu$, and $c\le-1$ is equivalent to $2\nu\le k_3/k_1<1$. Both outer endpoints are included, and no sign restriction is imposed on $k_1$ and $k_3$. The present argument does not cover $-1<c<\frac12$, which includes uniaxial eigenstress ($k_1=k_2=0$, $c=0$).
+
+\paragraph{Idea of the proof.}
+Among all closed ellipsoids containing $\bOm$, we select one with the smallest volume and denote its interior by $E$. The objective is to show that the gap $E\setminus\Om$ has zero volume. To this end, we construct a continuous vector field generated by the gap, namely the difference between the corresponding fields of $E$ and of $\Om$. Both fields are affine in $\Om$, because both induced strains are uniform there. Their difference is therefore an affine field $Ax+a$ in $\Om$, where the matrix $A$ and the vector $a$ are unknown, and it is also divergence-free in $\Om$. We then examine its normal components at the points where $\bOm$ touches the boundary of $E$. The contact points carry positive weights whose first moment is zero, which eliminates $a$. Their second moment reduces the contribution of $A$ to a multiple of $\operatorname{tr}A$, which is zero because the field is divergence-free. Hence the weighted sum of the normal components is zero. However, if the gap has positive volume, the geometry of $E$ and the sign of the integral kernel force every term in this sum to have the same strict sign, which is a contradiction.
+
+If a matching ellipsoid were assumed, as in \cite{PC2429}, one could take a translated and uniformly scaled copy of it as the enclosing ellipsoid. This copy has the same internal displacement gradient, so $A=0$, and the first-moment condition alone would suffice. Without this assumption $A$ is unknown, and the second-moment condition of the minimum-volume ellipsoid is needed.
+
+\section{Potential representation and affine reduction}
+Let $\rho:\R^3\to\R$ be a bounded measurable function with compact support. Its Newtonian potential $N\rho$ and biharmonic potential $H\rho$ are the functions
+\[
+(N\rho)(x)=-\frac{1}{4\pi}\int_{\R^3}\frac{\rho(y)}{|x-y|}\,\mathrm dy,\qquad
+(H\rho)(x)=-\frac{1}{8\pi}\int_{\R^3}|x-y|\,\rho(y)\,\mathrm dy .
+\]
+Here $N$ and $H$ are operators acting on $\rho$, not factors. In what follows, $\rho$ is a characteristic function or a difference of two characteristic functions. We further define
+\[
+K\rho=\pd_{33}H\rho-cN\rho,\qquad
+F\rho=\pd_3N\rho,\qquad
+B\rho=\nabla K\rho-F\rho\,e_3,
+\]
+where $e_3=(0,0,1)$. Thus $K\rho$ and $F\rho$ are scalar fields and $B\rho$ is a vector field.
+
+Let $\Delta$ denote the Laplacian. Since $-1/(4\pi|x|)$ is its fundamental solution and $\Delta|x|=2/|x|$, we have, in the sense of distributions on $\R^3$,
+\[
+\Delta N\rho=\rho,\qquad \Delta H\rho=N\rho .
+\]
+Distributional derivatives commute, so
+\[
+\Delta K\rho=\pd_{33}\Delta H\rho-c\,\Delta N\rho=\pd_{33}N\rho-c\rho=\pd_3F\rho-c\rho,
+\]
+and consequently
+\begin{equation}\label{div}
+\operatorname{div}B\rho=\Delta K\rho-\pd_3F\rho=-c\rho .
+\end{equation}
+
+\begin{lemma}\label{kernel}
+The fields $\nabla K\rho$, $F\rho$ and $B\rho$ are continuous on $\R^3$ and are given at every point by absolutely convergent integrals. In particular,
+\[
+(B\rho)(x)=\int_{\R^3}\mathbf b(x-y)\,\rho(y)\,\mathrm dy,
+\]
+where
+\begin{equation}\label{ker}
+\mathbf b(z)=\frac{z}{8\pi|z|^3}\left(1-2c-\frac{3z_3^2}{|z|^2}\right),\qquad z\neq0 .
+\end{equation}
+\end{lemma}
+\begin{proof}
+With $r=|z|$, the integral kernels of $K$ and $F$ are, respectively,
+\[
+\kappa(z)=-\frac{1}{8\pi}\left(\frac1r-\frac{z_3^2}{r^3}\right)+\frac{c}{4\pi r},\qquad
+f(z)=\frac{z_3}{4\pi r^3}.
+\]
+We first check that differentiating the kernels produces no additional point source at the origin. The first derivatives of $|z|$ are bounded. When they are differentiated once more, the boundary terms on the sphere of radius $\eta$ are $O(\eta^2)$ and vanish as $\eta\to0$, so $\pd_{33}|z|$ contains no Dirac delta at the origin. The kernel $\kappa$ is smooth away from the origin and is $O(r^{-1})$ as $r\to0$. When it is differentiated once, the boundary terms are $O(\eta)$, so $\nabla\kappa$ contains no Dirac delta either. By the same argument, $f$ is the full distributional derivative of $-1/(4\pi r)$ with respect to $z_3$.
+
+Both $\nabla\kappa$ and $f$ are $O(r^{-2})$ as $r\to0$ and hence locally integrable in $\R^3$. The convolution of a locally integrable kernel with a bounded function of compact support is continuous, by continuity of translations in $L^1$ after truncation of the kernel. Since $\rho$ has compact support, a single truncation radius suffices for all observation points in a given bounded set. The integrals are therefore the continuous representatives of $\nabla K\rho$, $F\rho$ and $B\rho$ and may be evaluated at every point, including boundary points of the inclusion. No further derivatives of $\nabla K\rho$ or $F\rho$ are taken pointwise.
+
+Finally, for $z\neq0$,
+\[
+\nabla\kappa(z)=\frac{1}{8\pi}\left(\frac{z}{r^3}+\frac{2z_3e_3}{r^3}-\frac{3z_3^2z}{r^5}-\frac{2cz}{r^3}\right).
+\]
+The second term, including the prefactor $1/(8\pi)$, is $f(z)e_3$. Hence $\mathbf b(z)=\nabla\kappa(z)-f(z)e_3$ is given by \eqref{ker}.
+\end{proof}
+
+\begin{lemma}\label{red}
+Let $D\subseteq\R^3$ be a nonempty bounded connected open set, and let $u$ be the displacement induced by the eigenstress $\sigma^*\chi_D$, that is, the solution of \eqref{eq} with $\Om$ replaced by $D$. Suppose that the strain $\nabla^su$ is constant almost everywhere in $D$. Then $F\chi_D$ and $\nabla K\chi_D$, and hence $B\chi_D$, are affine functions of $x$ in $D$. This applies to every open ellipsoid $D$, regardless of the orientation of its principal axes.
+\end{lemma}
+
+\begin{proof}
+\emph{Representation of the displacement.} Let $v=\nabla K\chi_D-2(1-\nu)F\chi_D\,e_3$. We claim that $u=C_*v$ with
+\[ C_*=-\frac{k_3-k_1}{2\mu(1-\nu)}\neq0 . \]
+We first verify that $C_*v$ satisfies the equilibrium equation. We have $\operatorname{div}v=(2\nu-1)\pd_3F\chi_D-c\chi_D$ and $\Delta v=\nabla(\pd_3F\chi_D-c\chi_D)-2(1-\nu)\pd_3\chi_D\,e_3$, so
+\[ \mu\Bigl(\Delta v+\frac{1}{1-2\nu}\nabla\operatorname{div}v\Bigr)=-2\mu(1-\nu)\Bigl(\frac{c}{1-2\nu}\nabla\chi_D+\pd_3\chi_D\,e_3\Bigr). \]
+After multiplication by $C_*$, the right-hand side becomes
+\[
+k_1\nabla\chi_D+(k_3-k_1)\,\pd_3\chi_D\,e_3=\operatorname{div}(\sigma^*\chi_D).
+\]
+Since $\mu/(1-2\nu)=\lambda+\mu$, this is the Navier form of \eqref{eq} for $D$.
+
+Next we verify that $C_*v$ belongs to the required function spaces. Since $v$ is bounded and $v(x)=O(|x|^{-2})$ as $|x|\to\infty$, it belongs to $L^2\cap L^6$. For its gradient we take Fourier transforms, with frequency vector $\xi\in\R^3$ and the convention that $\pd_j$ becomes multiplication by $\mathrm i\xi_j$. The Navier operator $\mu\Delta+(\lambda+\mu)\nabla\operatorname{div}$ is then represented by the matrix
+\[
+\mathbf M(\xi)=-\mu|\xi|^2\mathbf I-(\lambda+\mu)\,\xi\otimes\xi .
+\]
+Its eigenvalues are $-(\lambda+2\mu)|\xi|^2$ in the direction of $\xi$ and $-\mu|\xi|^2$ in the two perpendicular directions. Both $\mu$ and $\lambda+2\mu$ are positive, so $\mathbf M(\xi)$ is invertible for $\xi\neq0$. The transform of $\operatorname{div}(\sigma^*\chi_D)$ is bounded by a constant times $|\xi|\,|\widehat{\chi_D}(\xi)|$. Hence
+\[
+|\xi|\,|\widehat v(\xi)|\le C|\widehat{\chi_D}(\xi)|
+\]
+almost everywhere, with a constant $C$ independent of $\xi$. Since $\chi_D\in L^2(\R^3)$, Plancherel's theorem gives $\nabla v\in L^2(\R^3;\R^{3\times3})$.
+
+It remains to prove uniqueness. The difference $w=u-C_*v$ belongs to $L^6(\R^3;\R^3)$ and satisfies the homogeneous Navier equation. Since $w\in L^6(\R^3;\R^3)$ defines a tempered distribution, its Fourier transform satisfies $\mathbf M(\xi)\widehat w(\xi)=0$. Since $\mathbf M(\xi)$ is invertible for $\xi\neq0$, $\widehat w$ is supported at the origin, and therefore $w$ is a polynomial. The only polynomial in $L^6(\R^3)$ is zero, so $u=C_*v$.
+
+\emph{Affine reduction.} By Lemma~\ref{kernel}, $v$ is continuous, so $u$ has a continuous representative. With $\varepsilon=\nabla^su$ we have, in the sense of distributions in $D$,
+\[ \pd_{ij}u_k=\pd_i\varepsilon_{jk}+\pd_j\varepsilon_{ik}-\pd_k\varepsilon_{ij}=0 . \]
+So $u$ is affine near every point of $D$. Since $D$ is connected, $u$ is equal to one affine function almost everywhere in $D$, and its continuous representative equals this function at every point of $D$. The same holds for $v$.
+
+For $j=1,2$ we have $\pd_3v_j-\pd_jv_3=2(1-\nu)\pd_jF\chi_D$, so $\pd_jF\chi_D$ is constant in $D$. Moreover, $\operatorname{div}v=(2\nu-1)\pd_3F\chi_D-c$ is constant in $D$ and $\nu<\frac12$, so $\pd_3F\chi_D$ is constant as well. Since $D$ is connected and $F\chi_D$ is continuous, $F\chi_D$ is affine in $D$, and so are $\nabla K\chi_D=v+2(1-\nu)F\chi_D\,e_3$ and $B\chi_D$.
+
+\emph{Application to ellipsoids.} If $D$ is an ellipsoid, the strain in $D$ is constant by Eshelby's theorem \cite{Eshelby}, applied to the uniform eigenstrain $\varepsilon^*=\mathbb C^{-1}:\sigma^*$. Eshelby's displacement is bounded and is $O(|x|^{-2})$ at infinity, and its gradient is bounded and is $O(|x|^{-3})$. It therefore belongs to the function spaces required here and coincides with $u$ by the uniqueness just proved. Eshelby's theorem holds for every uniform eigenstrain and every orientation of the ellipsoid. The principal axes of $D$ need not be those of $\sigma^*$.
+\end{proof}
+
+\section{Contact points of the minimum-volume enclosing ellipsoid}\label{sec:contact}
+From here on, the index $i$ on $p_i$, $n_i$, $\alpha_i$, $w_i$ and $t_i$ numbers the contact points and does not denote a Cartesian component.
+
+\begin{lemma}\label{contact}
+Let $\Om$ be a nonempty bounded open set. There is a closed ellipsoid $\overline E$ of least volume containing $\bOm$. Let $E=\operatorname{int}\overline E$, take its centre as the origin, and write
+\[
+\overline E=\{x\in\R^3:x\cdot G^{-1}x\le1\},
+\]
+where $G$ is a symmetric positive definite matrix. Then $\Om\subseteq E$, and there are points $p_1,\dots,p_m\in\pd\Om\cap\pd E$ and weights $\alpha_i>0$ with
+\begin{equation}\label{john}
+\sum_i\alpha_i=1,\qquad
+\sum_i\alpha_ip_i=0,\qquad
+\sum_i\alpha_i\,p_i\otimes p_i=\tfrac13G .
+\end{equation}
+With $n_i=G^{-1}p_i$, every affine field $x\mapsto Ax+a$ satisfies
+\begin{equation}\label{trace}
+\sum_i\alpha_i\,n_i\cdot(Ap_i+a)=\tfrac13\operatorname{tr}A .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+This is the enclosing-ellipsoid form of John's theorem \cite{John}. For completeness, we give a direct proof, which does not require $\Om$ to be convex, and derive the trace identity \eqref{trace} used below.
+
+\emph{Existence.} $\bOm$ contains a ball, so the semi-axes of the closed ellipsoids that contain $\bOm$ are bounded below. For those of bounded volume they are therefore bounded above, and so are the centres. By compactness the least volume is attained. Since $\Om$ is open and $\Om\subseteq\overline E$, we have $\Om\subseteq E$. Hence points of $\bOm\cap\pd E$ lie in $\pd\Om$.
+
+\emph{Decomposition.} The linear map $G^{-1/2}$ takes $\overline E$ to the closed unit ball. Let $X=G^{-1/2}(\bOm)$ be the image of $\bOm$, and let $U$ be the set of points of $X$ on the unit sphere, that is, the images of the contact points. If $U$ were empty, a smaller concentric ball would contain $X$, contradicting minimality. Since $U$ is compact, so are the set
+\[
+\mathcal M=\{(w\otimes w,w):w\in U\}
+\]
+and its convex hull. We show that $(\tfrac13I,0)\in\operatorname{conv}\mathcal M$.
+
+Suppose that this is false. By the separating-hyperplane theorem there are a symmetric matrix $S$, a vector $s$ and $\delta>0$ with $w\cdot Sw+s\cdot w\le\frac13\operatorname{tr}S-2\delta$ for all $w\in U$. Replacing $S$ by $S-\frac13(\operatorname{tr}S)I$, we may assume $\operatorname{tr}S=0$, because $|w|=1$ on $U$. Then $w\cdot Sw+s\cdot w\le-2\delta$ on $U$. For small $\eta>0$ let
+\[
+q_\eta(x)=|x|^2+\eta(x\cdot Sx+s\cdot x).
+\]
+In a neighbourhood of $U$ in $X$ we have $x\cdot Sx+s\cdot x\le-\delta$ and $|x|\le1$, so $q_\eta\le1-\eta\delta$. On the rest of $X$, if it is nonempty, $|x|^2$ is bounded by a constant less than $1$, and the same bound for $q_\eta$ holds for small $\eta$. So $X$ lies in the ellipsoid $\{q_\eta\le1-\eta\delta\}$. With $A_\eta=I+\eta S$, which is positive definite for small $\eta$, this ellipsoid is
+\[
+\Bigl(x+\tfrac\eta2A_\eta^{-1}s\Bigr)\cdot A_\eta\Bigl(x+\tfrac\eta2A_\eta^{-1}s\Bigr)
+\le1-\eta\delta+\tfrac{\eta^2}4\,s\cdot A_\eta^{-1}s .
+\]
+Since $\operatorname{tr}S=0$, we have $\det A_\eta=1+O(\eta^2)$. The volume of this ellipsoid divided by that of the unit ball is therefore
+\[
+(\det A_\eta)^{-1/2}\Bigl(1-\eta\delta+\tfrac{\eta^2}4\,s\cdot A_\eta^{-1}s\Bigr)^{3/2}
+=1-\tfrac32\eta\delta+O(\eta^2),
+\]
+which is less than $1$ for small $\eta$. Since $G^{-1/2}$ changes all volumes by the same factor, this contradicts the minimality of $\overline E$.
+
+Hence $(\frac13I,0)=\sum_i\alpha_i(w_i\otimes w_i,w_i)$ is a finite convex combination with $w_i\in U$. We drop the terms with zero weight, so that $\alpha_i>0$. With $p_i=G^{1/2}w_i$ this gives \eqref{john}.
+
+\emph{Trace identity.} By \eqref{john},
+\[
+\begin{aligned}
+\sum_i\alpha_i\,n_i\cdot(Ap_i+a)
+&=\operatorname{tr}\Bigl(G^{-1}A\sum_i\alpha_i\,p_i\otimes p_i\Bigr)+G^{-1}a\cdot\sum_i\alpha_ip_i\\
+&=\operatorname{tr}\bigl(G^{-1}A\,\tfrac13G\bigr)=\tfrac13\operatorname{tr}A,
+\end{aligned}
+\]
+which is \eqref{trace}.
+\end{proof}
+
+The vectors $n_i=G^{-1}p_i$ are outward normals of $E$ at the contact points $p_i$, but they are not necessarily unit vectors. Their magnitudes matter in \eqref{trace}.
+
+\section{Proof of Theorem~\ref{main}}
+\begin{proof}
+Let $E$, $p_i$, $\alpha_i$, $n_i$ be as in Lemma~\ref{contact}, with the origin at the centre of $E$; a translation does not affect the hypotheses. Let $\rho=\chi_E-\chi_\Om=\chi_{E\setminus\Om}\ge0$. By Lemma~\ref{red}, applied to $\Om$ and to $E\supseteq\Om$, the field $B\rho=B\chi_E-B\chi_\Om$ equals an affine field $Ax+a$ in $\Om$. As $\rho=0$ in $\Om$, \eqref{div} gives $\operatorname{tr}A=0$. By continuity $B\rho=Ax+a$ on $\bOm$, in particular at each $p_i$. So \eqref{trace} and Lemma~\ref{kernel} give
+\begin{equation}\label{T}
+\begin{aligned}
+0&=\sum_i\alpha_i\,n_i\cdot(B\rho)(p_i)\\
+&=\frac1{8\pi}\sum_i\alpha_i\int_{E\setminus\Om}
+\frac{n_i\cdot(p_i-y)}{|p_i-y|^3}\,
+\bigl(1-2c-3t_i(y)\bigr)\,\mathrm dy,
+\end{aligned}
+\end{equation}
+where $t_i(y)=(p_{i,3}-y_3)^2/|p_i-y|^2$ and $p_{i,3}$ is the third component of $p_i$. Thus $t_i(y)$ is the squared cosine of the angle between $p_i-y$ and the $x_3$-axis, and $0\le t_i(y)\le1$. We have $p_i\cdot G^{-1}p_i=1$ because $p_i\in\pd E$, and $y\cdot G^{-1}y<1$ for $y\in E$. The Cauchy--Schwarz inequality for the inner product induced by $G^{-1}$ therefore gives $n_i\cdot(p_i-y)=1-p_i\cdot G^{-1}y>0$ for $y\in E$.
+
+If $c\ge\frac12$, then $1-2c-3t_i\le0$. Equality holds only for $c=\frac12$ and $t_i=0$, that is, on the plane $y_3=p_{i,3}$. If $c\le-1$, then $1-2c-3t_i\ge0$. Equality holds only for $c=-1$ and $t_i=1$, that is, on the line through $p_i$ parallel to the $x_3$-axis. The plane and the line have measure zero. So if $|E\setminus\Om|>0$, all integrals in \eqref{T} are nonzero and have the same sign, which is impossible because all $\alpha_i$ are positive. Hence $|E\setminus\Om|=0$.
+
+It remains to prove the statement on equality. A point of $E\setminus\bOm$ would have a neighbourhood contained in $E\setminus\Om$, which would then have positive volume. So $E\subseteq\bOm\subseteq\overline E$, and therefore $\bOm=\overline E$. If $\Om=\operatorname{int}\bOm$, then $\Om=\operatorname{int}\overline E=E$. Lipschitz domains have this property, because locally they lie on one side of a Lipschitz graph.
+\end{proof}
+
+\section{Discussion and remarks}
+As $t$ ranges over $[0,1]$, the angular factor $1-2c-3t$ in \eqref{T} ranges over $[-2-2c,1-2c]$. Thus the range of $c$ in Theorem~\ref{main} is exactly the range in which this factor does not change sign. For $-1<c<\frac12$ it changes sign, and the preceding sign argument alone gives no conclusion.
+
+\begin{remark}
+The field $\nabla N\rho$, with divergence $\rho$ and kernel $z/(4\pi|z|^3)$, can be used in place of $B\rho$. The same argument then shows: if $\Om$ is a nonempty bounded connected open set and $\nabla N\chi_\Om$ is affine in $\Om$, then $\Om$ is an ellipsoid up to a set of measure zero. Here one uses that $\nabla N\chi_E$ is affine in every ellipsoid $E$, which is classical. This is the hydrostatic case $k_1=k_3\ne0$, which is known for Lipschitz domains; see \cite{KM} and the references there.
+\end{remark}
+\begin{remark}
+Connectedness is used only in Lemma~\ref{red}, to obtain one affine function on all of $\Om$. It cannot be dropped in general: for hydrostatic eigenstress, Liu \cite{Liu} constructed disconnected non-ellipsoidal inclusions with uniform internal strain. We do not know whether such inclusions exist for the eigenstresses in Theorem~\ref{main}. Liu also gave a connected non-ellipsoidal example for a single loading, but it requires $\lambda+\mu=0$, whereas here $\lambda+\mu=\mu/(1-2\nu)>0$.
+\end{remark}
+
+\section{Conclusion}
+We have established the strong Eshelby conjecture for a range of uniform eigenstresses with two equal principal values, without assuming that the internal displacement gradient matches that of an ellipsoid. The proof combines the fixed-sign kernel used by Qian \cite{PC2429} with the first- and second-moment identities of a minimum-volume enclosing ellipsoid. The result holds up to a set of measure zero for bounded connected open inclusions, and exactly for Lipschitz domains. The interval $-1<c<\frac12$ is not resolved by this argument.
+
+\section*{Formal verification}
+Theorem~\ref{main} has been formalised in Lean 4.36.0 with Mathlib~\cite{mathlib} and LeanSolid~\cite{leansolid}. The source files are available at \cite{eshelbylean}. The formal counterpart of Theorem~\ref{main} is the declaration \texttt{WholeV4.paper} in the file \texttt{Rigidity.lean}, which states the hypotheses directly in terms of weak derivatives and the equilibrium equation. It depends only on the standard axioms of Lean (\texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}).
+
+The formal proof uses the same contact-point argument, but some analytical steps differ from those given here. It establishes uniqueness of the displacement gradient, rather than of the displacement, for solutions with square-integrable weak gradients. This suffices because Theorem~\ref{main} concerns only the strain; here the condition $u\in L^6$ is used to identify the displacement itself with an explicit potential formula. The formal proof also establishes the affine property directly for the difference between the fields of the enclosing ellipsoid and of the inclusion. The Lean code was produced by GPT-6.3 Astra Light and Gemini Neon (medium) under the supervision of the author. The Lean kernel certifies the proof of the formal statement, but not that this statement corresponds to Theorem~\ref{main}. The author has checked that the formal statement and its definitions correspond to Theorem~\ref{main}; the proof scripts themselves have not been reviewed by hand.
+
+\section*{Human and AI contributions}
+The author selected the research problem and set the overall goal. Claude Opus 5.6 surveyed the literature, chose the line of attack, developed the initial proof and drafted the manuscript. GPT-6.3 Astra Light and Gemini Neon (medium) reviewed the arguments, helped refine the proof and developed its formalisation in Lean. The author reviewed the mathematical arguments, revised the manuscript, and takes responsibility for its content.
+
+\begin{thebibliography}{9}
+\bibitem{ACKLM} H.~Ammari, Y.~Capdeboscq, H.~Kang, H.~Lee, G.~W.~Milton, H.~Zribi, Progress on the strong Eshelby's conjecture and extremal structures for the elastic moment tensor, \emph{J. Math. Pures Appl.} 94 (2010) 93--106. \url{https://doi.org/10.1016/j.matpur.2010.01.003}. arXiv:0909.1969.
+\bibitem{Eshelby} J.~D.~Eshelby, The determination of the elastic field of an ellipsoidal inclusion, and related problems, \emph{Proc. R. Soc. A} 241 (1957) 376--396. \url{https://doi.org/10.1098/rspa.1957.0133}.
+\bibitem{John} F.~John, Extremum problems with inequalities as subsidiary conditions, in \emph{Studies and Essays Presented to R.~Courant}, Interscience, 1948, 187--204.
+\bibitem{KM} H.~Kang, G.~W.~Milton, Solutions to the P\'olya--Szeg\H{o} conjecture and the weak Eshelby conjecture, \emph{Arch. Rational Mech. Anal.} 188 (2008) 93--116. \url{https://doi.org/10.1007/s00205-007-0087-z}. arXiv:math/0609374.
+\bibitem{Liu} L.~P.~Liu, Solutions to the Eshelby conjectures, \emph{Proc. R. Soc. A} 464 (2008) 573--594. \url{https://doi.org/10.1098/rspa.2007.0219}.
+\bibitem{PC2429} Q.~Qian, Conditional ellipsoid-matched rigidity (partial solution to PC-90197), Physics Commons, submitted 17 December 2026, revised 18 December 2026 and accepted by the platform on that day with status ``AI-checked''. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2429}. Proof: file \url{problems/PC-090197-eshelby-global-rigidity/proof.md}, commit \texttt{d8bca21} of 17 December 2026, in \url{https://github.com/QingyunQian/OpenProblemHunter}. The revision of 18 December concerns the text of the issue.
+\bibitem{PC2021} X.~Zhang, Z.~Cui, Problem PC-90197, Physics Commons, 17 December 2026. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2021}.
+\bibitem{PC2398} X.~Zhang, Z.~Cui, Single-loading stability near spheroids and generic ellipsoids (partial solution to PC-90197), Physics Commons, submitted 17 December 2026 and accepted by the platform on that day with status ``AI-checked''. \url{https://github.com/OpenRSI-Foundation/physics-commons/issues/2398}. Proof: file \texttt{proof.md}, commit \texttt{e9cc918} of \url{https://github.com/DelicateNorman/pc-90197}.
+\bibitem{YHW} T.~Yuan, K.~Huang, J.~Wang, A constrained proof of the strong version of the Eshelby conjecture for three-dimensional isotropic media, \emph{Acta Mech. Sin.} 39 (2023) 422064. \url{https://doi.org/10.1007/s10409-023-22064-x}. Preprint: arXiv:2203.00365v1.
+\bibitem{leansolid}
+S.~Song,
+\emph{LeanSolid (Version 1.0.0)} [Computer software],
+Zenodo, 2026.
+\url{https://doi.org/10.5281/zenodo.25169111}. The formalisation uses the later commit \texttt{004f152} of \url{https://github.com/AI4Solid/LeanSolid}.
+\bibitem{eshelbylean}
+S.~Song,
+\emph{Eshelby Conjecture: Lean formalization of Theorem 1 (Version 1.0.0)} [Computer software], GitHub, 2026.
+\url{https://github.com/ssong26/Eshelby_Conjecture/releases/tag/v1.0.0}. Commit \texttt{28126d8}.
+\bibitem{mathlib}
+The mathlib Community,
+The Lean mathematical library,
+Proceedings of the 9th ACM SIGPLAN International
+Conference on Certified Programs and Proofs,
+2020, pp. 367--381.
+\url{https://doi.org/10.1145/3372885.3373824}.
+\end{thebibliography}
+\end{document}

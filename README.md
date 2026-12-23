@@ -4,7 +4,7 @@
 
 **Lean source preparation date** — 20261221 (21 December 2026)
 
-This repository contains a Lean formalization of Theorem 1 of *A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values*. The reference manuscript PDF will be placed in the root of this repository.
+This repository contains a Lean formalization of Theorem 1 of *A partial result on the strong Eshelby conjecture for eigenstresses with two equal principal values*. The manuscript is included as [PDF](Eshelby_Conjecture.pdf) and [LaTeX source](Eshelby_Conjecture.tex).
 
 ## Result
 
