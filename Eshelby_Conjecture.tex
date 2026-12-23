@@ -181,7 +181,7 @@ This is the enclosing-ellipsoid form of John's theorem \cite{John}. For complete
 \[
 \mathcal M=\{(w\otimes w,w):w\in U\}
 \]
-and its convex hull. We show that $(\tfrac13I,0)\in\operatorname{conv}\mathcal M$.
+and its convex hull. We show that $(\tfrac13I,0)\in\operatorname{conv}\mathcal M$. Mapped back by $G^{1/2}$, this gives \eqref{john}, which is what eliminates $a$ and leaves only $\operatorname{tr}A$ in \eqref{trace}.
 
 Suppose that this is false. By the separating-hyperplane theorem there are a symmetric matrix $S$, a vector $s$ and $\delta>0$ with $w\cdot Sw+s\cdot w\le\frac13\operatorname{tr}S-2\delta$ for all $w\in U$. Replacing $S$ by $S-\frac13(\operatorname{tr}S)I$, we may assume $\operatorname{tr}S=0$, because $|w|=1$ on $U$. Then $w\cdot Sw+s\cdot w\le-2\delta$ on $U$. For small $\eta>0$ let
 \[
@@ -251,7 +251,7 @@ Theorem~\ref{main} has been formalised in Lean 4.36.0 with Mathlib~\cite{mathlib
 The formal proof uses the same contact-point argument, but some analytical steps differ from those given here. It establishes uniqueness of the displacement gradient, rather than of the displacement, for solutions with square-integrable weak gradients. This suffices because Theorem~\ref{main} concerns only the strain; here the condition $u\in L^6$ is used to identify the displacement itself with an explicit potential formula. The formal proof also establishes the affine property directly for the difference between the fields of the enclosing ellipsoid and of the inclusion. The Lean code was produced by GPT-6.3 Astra Light and Gemini Neon (medium) under the supervision of the author. The Lean kernel certifies the proof of the formal statement, but not that this statement corresponds to Theorem~\ref{main}. The author has checked that the formal statement and its definitions correspond to Theorem~\ref{main}; the proof scripts themselves have not been reviewed by hand.
 
 \section*{Human and AI contributions}
-The author selected the research problem and set the overall goal. Claude Opus 5.6 surveyed the literature, chose the line of attack, developed the initial proof and drafted the manuscript. GPT-6.3 Astra Light and Gemini Neon (medium) reviewed the arguments, helped refine the proof and developed its formalisation in Lean. The author reviewed the mathematical arguments, revised the manuscript, and takes responsibility for its content.
+The author selected the research problem and set the overall goal. Claude Opus 5.6 surveyed the literature, chose the line of attack, developed the initial proof and drafted the manuscript. GPT-6.3 Astra Light and Gemini Neon (medium) reviewed the arguments, helped refine the proof and developed its formalisation in Lean. The author checked the reasoning, logical structure, notation and continuity arguments of the complete proof. The algebraic simplifications were not recomputed by hand by the author; they were checked with computer algebra. The author revised the manuscript and takes responsibility for its content.
 
 \begin{thebibliography}{9}
 \bibitem{ACKLM} H.~Ammari, Y.~Capdeboscq, H.~Kang, H.~Lee, G.~W.~Milton, H.~Zribi, Progress on the strong Eshelby's conjecture and extremal structures for the elastic moment tensor, \emph{J. Math. Pures Appl.} 94 (2010) 93--106. \url{https://doi.org/10.1016/j.matpur.2010.01.003}. arXiv:0909.1969.
@@ -270,8 +270,8 @@ Zenodo, 2026.
 \url{https://doi.org/10.5281/zenodo.25169111}. The formalisation uses the later commit \texttt{004f152} of \url{https://github.com/AI4Solid/LeanSolid}.
 \bibitem{eshelbylean}
 S.~Song,
-\emph{Eshelby Conjecture: Lean formalization of Theorem 1 (Version 1.0.0)} [Computer software], GitHub, 2026.
-\url{https://github.com/ssong26/Eshelby_Conjecture/releases/tag/v1.0.0}. Commit \texttt{28126d8}.
+\emph{Eshelby Conjecture: Lean formalization of Theorem 1 (Version 1.0.2)} [Computer software], GitHub, 2026.
+\url{https://github.com/ssong26/Eshelby_Conjecture/releases/tag/v1.0.2}.
 \bibitem{mathlib}
 The mathlib Community,
 The Lean mathematical library,

@@ -60,6 +60,10 @@ do
 done
 ```
 
+### Algebra check
+
+`python check_paper_algebra.py` (requires SymPy) checks 22 algebraic identities used in the manuscript exactly. The final line, marked FAIL, is a control with a deliberately wrong sign. It is separate from the Lean proof.
+
 ## AI disclosure
 
 GPT-6.3 Astra Light and Gemini Neon (medium) jointly produced the Lean formalization under the supervision of Siyuan Song. Siyuan Song checked that the formal statement `WholeV4.paper` and its definitions correspond to Theorem 1 of the manuscript, but did not review the proof scripts by hand. The verification results above refer to machine checking of the formal statements.
